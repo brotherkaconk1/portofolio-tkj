@@ -1,0 +1,550 @@
+:root {
+    --bg-color: #070b14;
+    --card-bg: #0f172a;
+    --accent: #00ff88;
+    --accent-blue: #38bdf8;
+    --text-main: #e2e8f0;
+    --text-muted: #94a3b8;
+    --border: #1e293b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Consolas', 'Courier New', monospace;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.6;
+    background-image: radial-gradient(rgba(0, 255, 136, 0.08) 1px, transparent 1px);
+    background-size: 25px 25px;
+}
+
+/* Navigasi */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 8%;
+    background: rgba(7, 11, 20, 0.92);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(8px);
+}
+
+.logo {
+    color: var(--accent);
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.nav-links a {
+    color: var(--text-main);
+    text-decoration: none;
+    margin-left: 1.2rem;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem 20px;
+}
+
+/* Terminal Hero */
+.terminal-window {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgba(0, 255, 136, 0.1);
+    overflow: hidden;
+    margin-top: 1.5rem;
+}
+
+.terminal-header {
+    background: #1e293b;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+.red { background: #ef4444; }
+.yellow { background: #f59e0b; }
+.green { background: #10b981; }
+
+.terminal-title {
+    margin-left: 10px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.terminal-body {
+    padding: 2rem;
+}
+
+.prompt {
+    color: var(--accent);
+    font-weight: bold;
+}
+
+.hero-name {
+    font-size: 2.2rem;
+    margin: 0.5rem 0;
+    color: #ffffff;
+}
+
+.typing-text {
+    color: var(--accent-blue);
+    font-size: 1.2rem;
+    min-height: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+.hero-desc {
+    color: var(--text-muted);
+    max-width: 720px;
+}
+
+.cursor {
+    display: inline-block;
+    width: 8px;
+    background-color: var(--accent);
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0, 255, 136, 0.1);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    margin-top: 1.2rem;
+}
+
+.pulse {
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--accent);
+}
+
+/* Section & Card */
+section {
+    margin-top: 4rem;
+}
+
+h2 {
+    color: var(--accent);
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+    border-left: 4px solid var(--accent);
+    padding-left: 12px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+}
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    border-radius: 8px;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+}
+
+.card h3 {
+    color: var(--accent-blue);
+    margin-bottom: 0.8rem;
+    font-size: 1.05rem;
+}
+
+.card p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.tag {
+    display: inline-block;
+    background: #1e293b;
+    color: var(--accent);
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    margin-top: 10px;
+    margin-right: 5px;
+}
+
+/* Progress Bar Keahlian */
+.skill-bar-wrap {
+    margin-bottom: 1rem;
+}
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+}
+
+.bar-bg {
+    width: 100%;
+    height: 8px;
+    background: #1e293b;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent));
+}
+
+/* Mini Terminal Interaktif */
+.cli-box {
+    background: #05080f;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.tool-title {
+    color: var(--accent-blue);
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+}
+
+.cli-output {
+    min-height: 110px;
+    max-height: 180px;
+    overflow-y: auto;
+    font-size: 0.88rem;
+    color: #cbd5e1;
+    margin-bottom: 10px;
+    white-space: pre-line;
+}
+
+.cli-input-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-top: 1px solid #1e293b;
+    padding-top: 10px;
+}
+
+.cli-input {
+    background: transparent;
+    border: none;
+    color: var(--accent);
+    font-size: 0.95rem;
+    width: 100%;
+    outline: none;
+}
+
+/* Kalkulator Subnetting */
+select {
+    width: 100%;
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 5px;
+    margin-bottom: 12px;
+    outline: none;
+}
+
+.subnet-result {
+    background: #05080f;
+    padding: 1rem;
+    border-radius: 6px;
+    border-left: 3px solid var(--accent-blue);
+    font-size: 0.9rem;
+}
+
+/* Kontak & Footer */
+.contact-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 1.2rem;
+    padding: 10px 24px;
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn:hover {
+    background: var(--accent);
+    color: var(--bg-color);
+}
+
+#ping-result {
+    margin-top: 1rem;
+    color: var(--accent-blue);
+    font-size: 0.9rem;
+    white-space: pre-line;
+}
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    margin-top: 4rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+@media (max-width: 650px) {
+    .hero-name { font-size: 1.6rem; }
+    .nav-links { display: none; }
+}
+/* === 1. CANVAS MATRIX BACKGROUND === */
+#matrix-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.14;
+    pointer-events: none;
+}
+
+/* === 2. LIVE SYSTEM MONITOR === */
+.live-monitor {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--border);
+    font-size: 0.85rem;
+}
+
+.monitor-item {
+    background: rgba(5, 8, 15, 0.7);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+.monitor-item .label {
+    color: var(--text-muted);
+    margin-right: 5px;
+}
+
+.monitor-item .val {
+    color: var(--accent);
+    font-weight: bold;
+}
+
+/* === 3. EFEK GLITCH PADA NAMA === */
+.hero-name:hover {
+    text-shadow: 2px 0 #ff0055, -2px 0 #00d2ff;
+    transition: text-shadow 0.1s ease;
+}
+
+/* === 4. ANIMASI SCROLL REVEAL === */
+.card, .cli-box, .contact-box {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.3s;
+}
+
+.card.show, .cli-box.show, .contact-box.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+/* === 5. CURSOR SPOTLIGHT & TOMBOL TEMA === */
+#cursor-glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(0, 255, 136, 0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+}
+
+.theme-btn {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 5px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.3s;
+}
+
+.theme-btn:hover {
+    background: var(--accent);
+    color: var(--bg-color);
+}
+
+/* === 6. TOPOLOGI JARINGAN INTERAKTIF === */
+.topo-diagram {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 1.5rem 1rem;
+    background: #05080f;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+.node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--card-bg);
+    border: 1px solid var(--accent);
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    min-width: 85px;
+}
+
+.node:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 15px var(--accent);
+}
+
+.node span {
+    font-size: 1.8rem;
+}
+
+.node small {
+    color: var(--text-main);
+    margin-top: 5px;
+    font-weight: bold;
+}
+
+.cable {
+    flex: 1;
+    height: 3px;
+    background: #1e293b;
+    position: relative;
+    min-width: 30px;
+    overflow: hidden;
+}
+
+.packet {
+    width: 14px;
+    height: 3px;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+    position: absolute;
+    animation: flowPacket 1.5s linear infinite;
+}
+
+@keyframes flowPacket {
+    0% { left: -15px; }
+    100% { left: 100%; }
+}
+
+.node-info {
+    margin-top: 15px;
+    padding: 10px 14px;
+    background: #05080f;
+    border-left: 3px solid var(--accent);
+    font-size: 0.9rem;
+    color: var(--accent-blue);
+}
+/* === 7. LIVE PING CONSOLE & TOAST NOTIFICATION === */
+.ping-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 1.2rem;
+}
+
+.ping-console {
+    margin-top: 1.2rem;
+    background: #05080f;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 1rem;
+    border-radius: 6px;
+    text-align: left;
+    font-size: 0.88rem;
+    color: #cbd5e1;
+    min-height: 115px;
+    white-space: pre-line;
+}
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: var(--card-bg);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.25);
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+    transition: all 0.3s ease;
+    z-index: 999;
+}
+
+.toast.active {
+    opacity: 1;
+    transform: translateY(0);
+}

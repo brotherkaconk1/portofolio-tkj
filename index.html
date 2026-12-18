@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio TKJ | Network & SysAdmin</title>
+    <!-- Menghubungkan ke file CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="matrix-bg"></canvas>
+<div id="cursor-glow"></div>
+    <nav>
+        <div class="logo">root@tkj-portfolio:~#</div>
+        <div class="nav-links">
+            <a href="#tentang">./profil</a>
+            <a href="#keahlian">./skills</a>
+            <a href="#proyek">./praktikum</a>
+            <a href="#tools">./terminal</a>
+            <a href="#kontak">./ping-me</a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" title="Ganti Warna Tema">🎨 Tema</button>
+
+    </nav>
+
+    <div class="container">
+        <!-- Hero Terminal -->
+        <div class="terminal-window" id="tentang">
+            <div class="terminal-header">
+                <div class="dot red"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+                <span class="terminal-title">bash — root@smk-tkj — 80x24</span>
+            </div>
+            <div class="terminal-body">
+                <p><span class="prompt">guest@network:~$</span> whoami</p>
+                <!-- GANTI NAMA KAMU DI SINI -->
+                <h1 class="hero-name">MUHAMMAD DAVID YUSRON</h1>
+                <div class="typing-text"><span id="typed"></span><span class="cursor">&nbsp;</span></div>
+                
+                <p class="hero-desc">
+                    Halo! Saya pelajar jurusan <strong>Teknik Komputer dan Jaringan (TKJ)</strong> yang antusias dengan infrastruktur jaringan, administrasi server Linux, konfigurasi perangkat MikroTik, perakitan perangkat keras, dan pengembangan web.
+                </p>
+
+                <div class="status-badge">
+                    <!-- Live Traffic & Uptime Monitor -->
+<div class="live-monitor">
+    <div class="monitor-item">
+        <span class="label">UPTIME:</span>
+        <span id="uptime-clock" class="val">00:00:00</span>
+    </div>
+    <div class="monitor-item">
+        <span class="label">RX/TX TRAFFIC:</span>
+        <span id="net-traffic" class="val">12.4 Mbps / 3.1 Mbps</span>
+    </div>
+    <div class="monitor-item">
+        <span class="label">CPU LOAD:</span>
+        <span id="cpu-load" class="val">14%</span>
+    </div>
+</div>
+
+                    <div class="pulse"></div>
+                    <span>Status: Ready to Connect | IP: 192.168.1.100/24</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Keahlian TKJ -->
+        <section id="keahlian">
+            <h2>> ./keahlian_teknis.sh</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>🌐 Routing & Switching</h3>
+                    <p>Konfigurasi MikroTik RouterOS, VLAN, Subnetting IPv4, Static/Dynamic Routing, dan Manajemen Bandwidth.</p>
+                </div>
+                <div class="card">
+                    <h3>🐧 Linux SysAdmin</h3>
+                    <p>Administrasi Debian & Ubuntu Server: DNS (Bind9), DHCP Server, Web Server (Apache/Nginx), dan SSH.</p>
+                </div>
+                <div class="card">
+                    <h3>🔌 Hardware & Fiber Optic</h3>
+                    <p>Perakitan PC, troubleshooting perangkat keras, crimping kabel UTP (Straight/Cross), dan dasar Fiber Optic.</p>
+                </div>
+                <div class="card">
+                    <h3>💻 Coding & Simulasi</h3>
+                    <p>Simulasi jaringan di Cisco Packet Tracer, pemrograman web HTML/CSS/JS, serta dasar C++ & Bash.</p>
+                </div>
+            </div>
+
+            <!-- Bar Tingkat Penguasaan -->
+            <div class="card" style="margin-top: 1.5rem;">
+                <h3>📊 Tingkat Penguasaan Praktikum</h3>
+                <div class="skill-bar-wrap">
+                    <div class="skill-info"><span>MikroTik & Konfigurasi Jaringan</span><span>85%</span></div>
+                    <div class="bar-bg"><div class="bar-fill" style="width: 85%;"></div></div>
+                </div>
+                <div class="skill-bar-wrap">
+                    <div class="skill-info"><span>Linux Server (Debian / Ubuntu)</span><span>80%</span></div>
+                    <div class="bar-bg"><div class="bar-fill" style="width: 80%;"></div></div>
+                </div>
+                <div class="skill-bar-wrap">
+                    <div class="skill-info"><span>Hardware Troubleshooting & Crimping</span><span>90%</span></div>
+                    <div class="bar-bg"><div class="bar-fill" style="width: 90%;"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Riwayat Praktikum -->
+        <section id="proyek">
+            <h2>> ./riwayat_praktikum</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Topologi Jaringan Lab 24 PC</h3>
+                    <p>Merancang jaringan lokal untuk 24 komputer klien, 1 komputer guru, dan 1 server lokal dengan pembagian subnet efisien.</p>
+                    <span class="tag">Packet Tracer</span>
+                    <span class="tag">Subnetting</span>
+                </div>
+                <div class="card">
+                    <h3>Gateway & Hotspot MikroTik</h3>
+                    <p>Mengatur NAT, DHCP Pool, limitasi kecepatan bandwidth, dan halaman login hotspot menggunakan RouterOS.</p>
+                    <span class="tag">MikroTik</span>
+                    <span class="tag">Winbox</span>
+                </div>
+                <div class="card">
+                    <h3>Local Web & DNS Server</h3>
+                    <p>Membangun server web lokal berbasis Linux Debian lengkap dengan domain lokal menggunakan layanan Bind9.</p>
+                    <span class="tag">Debian</span>
+                    <span class="tag">Bind9</span>
+                </div>
+            </div>
+        </section>
+<!-- Simulasi Topologi Jaringan Interaktif -->
+<section id="topologi">
+    <h2>> ./live_network_topology</h2>
+    <div class="card topology-box">
+        <p style="margin-bottom: 15px;">Klik pada ikon perangkat untuk mengecek status & konfigurasi IP:</p>
+        <div class="topo-diagram">
+            <div class="node" onclick="cekNode('ISP Cloud', '202.134.1.1 (Public)', 'Gateway Internet Utama - Ping: 8ms')">
+                <span>☁️</span><small>ISP</small>
+            </div>
+            <div class="cable"><div class="packet"></div></div>
+            <div class="node" onclick="cekNode('MikroTik RB750Gr3', '192.168.1.1/24', 'NAT, DHCP Server & Hotspot Aktif')">
+                <span>📡</span><small>Router</small>
+            </div>
+            <div class="cable"><div class="packet"></div></div>
+            <div class="node" onclick="cekNode('Cisco Switch 24-Port', 'VLAN 10 & VLAN 20', 'Trunking Aktif - 1000Mbps Full Duplex')">
+                <span>🔀</span><small>Switch</small>
+            </div>
+            <div class="cable"><div class="packet"></div></div>
+            <div class="node" onclick="cekNode('Debian Web Server', '192.168.1.10/24', 'Apache2, Bind9 DNS & SSH Running')">
+                <span>🖥️</span><small>Server</small>
+            </div>
+        </div>
+        <div class="node-info" id="node-info">
+            [INFO] Klik salah satu perangkat di atas untuk inspeksi paket...
+        </div>
+    </div>
+</section>
+
+        <!-- Mini Terminal & Kalkulator Subnet -->
+        <section id="tools">
+            <h2>> ./tkj_interactive_tools</h2>
+            <div class="grid">
+                <!-- Terminal Interaktif -->
+                <div class="cli-box">
+                    <p class="tool-title">💻 Mini Terminal (Ketik <code>help</code> + Enter)</p>
+                    <div class="cli-output" id="cli-output">TKJ Shell v1.0 siap. Ketik 'help' untuk melihat daftar perintah...</div>
+                    <div class="cli-input-line">
+                        <span class="prompt">$</span>
+                        <input type="text" id="cli-input" class="cli-input" placeholder="Ketik perintah...">
+                    </div>
+                </div>
+
+                <!-- Kalkulator Subnetting -->
+                <div class="card">
+                    <h3>🧮 Kalkulator Subnet IPv4</h3>
+                    <p style="margin-bottom: 12px;">Pilih prefix CIDR untuk menghitung jumlah host otomatis:</p>
+                    <select id="cidr-select" onchange="hitungSubnet()">
+                        <option value="24">/24 (255.255.255.0)</option>
+                        <option value="25">/25 (255.255.255.128)</option>
+                        <option value="26">/26 (255.255.255.192)</option>
+                        <option value="27">/27 (255.255.255.224)</option>
+                        <option value="28">/28 (255.255.255.240)</option>
+                        <option value="29">/29 (255.255.255.248)</option>
+                        <option value="30">/30 (255.255.255.252)</option>
+                    </select>
+                    <div class="subnet-result" id="subnet-result">
+                        Subnet Mask: 255.255.255.0<br>
+                        Total IP: 256<br>
+                        Host Valid: 254 perangkat
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kontak -->
+        <div class="contact-box">
+    <p>Pilih target untuk menjalankan <strong>Live Ping Test</strong> atau salin kontak saya:</p>
+    
+    <div class="ping-controls">
+        <select id="ping-target" style="max-width: 260px; margin-bottom: 0;">
+            <option value="192.168.1.1 (MikroTik Gateway)">192.168.1.1 (MikroTik Gateway)</option>
+            <option value="8.8.8.8 (Google Public DNS)">8.8.8.8 (Google Public DNS)</option>
+            <option value="192.168.1.10 (Debian Web Server)">192.168.1.10 (Debian Web Server)</option>
+        </select>
+        <button class="btn" style="margin-top: 0;" onclick="runLivePing()">▶ Jalankan Ping</button>
+        <button class="btn" style="margin-top: 0;" onclick="copyText('emailkamu@gmail.com')">📋 Salin Email</button>
+    </div>
+
+    <div id="ping-result" class="ping-console">Menunggu perintah ping...</div>
+</div>
+
+        </section>
+    </div>
+
+    <footer>
+        Dibangun dengan &lt;code/&gt; oleh Pelajar TKJ &copy; 2026 | All Packets Delivered (0% Loss)
+    </footer>
+
+    <!-- Menghubungkan ke file JavaScript -->
+    <script src="script.js"></script>
+    <div id="toast-notif" class="toast">Paket disalin ke clipboard!</div>
+</body>
+</html>
