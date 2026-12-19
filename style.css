@@ -548,3 +548,305 @@ footer {
     opacity: 1;
     transform: translateY(0);
 }
+/* === 8. SIMULASI CRIMPING KABEL UTP === */
+.cable-slots {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 5px;
+    background: #05080f;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+}
+
+.cable-slots span {
+    height: 36px;
+    background: #1e293b;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: var(--text-muted);
+    transition: background 0.2s;
+}
+
+.wire-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+}
+
+.wire-btn {
+    background: #05080f;
+    border: 1px solid var(--border);
+    padding: 6px 4px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: transform 0.15s;
+}
+
+.wire-btn:hover {
+    transform: scale(1.05);
+}
+/* === 9. SIMULASI BOOTING SCREEN === */
+#boot-screen {
+    position: fixed;
+    inset: 0;
+    background: #05080f;
+    color: var(--accent);
+    z-index: 9999;
+    padding: 2rem;
+    font-size: 0.95rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+#boot-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+#boot-logs {
+    white-space: pre-line;
+    line-height: 1.8;
+}
+
+/* === 10. CYBER PASSWORD LAB === */
+.pass-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pass-controls input {
+    flex: 1;
+    min-width: 200px;
+    background: #05080f;
+    border: 1px solid var(--border);
+    color: var(--accent);
+    padding: 8px 12px;
+    border-radius: 5px;
+    outline: none;
+}
+/* === 11. BINARY CONVERTER & CLI CHEATSHEET === */
+.cyber-input {
+    width: 100%;
+    background: #05080f;
+    border: 1px solid var(--border);
+    color: var(--accent);
+    padding: 8px 12px;
+    border-radius: 5px;
+    outline: none;
+    font-size: 0.95rem;
+}
+
+.cyber-input:focus {
+    border-color: var(--accent);
+}
+
+.cmd-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cmd-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #05080f;
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.82rem;
+    transition: border-color 0.2s, transform 0.15s;
+}
+
+.cmd-item:hover {
+    border-color: var(--accent);
+    transform: translateX(4px);
+}
+
+.cmd-item span {
+    color: var(--text-main);
+    font-weight: bold;
+}
+
+.cmd-item code {
+    color: var(--accent);
+}
+/* === 12. MINI KUIS TKJ & TOMBOL SCROLL TOP === */
+.quiz-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+}
+
+.quiz-opt-btn {
+    background: #05080f;
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 10px 14px;
+    border-radius: 6px;
+    text-align: left;
+    cursor: pointer;
+    font-size: 0.88rem;
+    transition: all 0.2s;
+}
+
+.quiz-opt-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+}
+
+#scroll-top-btn {
+    position: fixed;
+    bottom: 25px;
+    left: 25px;
+    background: var(--card-bg);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    z-index: 998;
+}
+
+#scroll-top-btn.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#scroll-top-btn:hover {
+    background: var(--accent);
+    color: var(--bg-color);
+}
+/* === 13. LIVE SWITCH LED PANEL === */
+.switch-chassis {
+    background: #05080f;
+    border: 1px solid var(--border);
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.led-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.port-box {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.port-box:hover {
+    border-color: var(--accent);
+}
+
+.led-light {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #00ff88;
+    margin: 0 auto 6px auto;
+    box-shadow: 0 0 8px #00ff88;
+    transition: opacity 0.1s, background 0.2s;
+}
+
+.port-box.disabled .led-light {
+    background: #ef4444;
+    box-shadow: 0 0 6px #ef4444;
+}
+
+.port-box span {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: bold;
+}
+/* === 14. LIVE FIREWALL PACKET LOG === */
+.firewall-log {
+    background: #05080f;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+    padding: 10px;
+    height: 145px;
+    overflow-y: auto;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: #cbd5e1;
+}
+
+.log-allow { color: var(--accent); }
+.log-warn { color: #f59e0b; }
+.log-drop { color: #ef4444; font-weight: bold; }
+/* === 15. LIVE SPEEDTEST METER === */
+.speed-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    background: #05080f;
+    border: 1px solid var(--border);
+    padding: 12px 8px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.speed-item small {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+.speed-item strong {
+    font-size: 1.25rem;
+    color: var(--accent);
+}
+
+.speed-item span {
+    font-size: 0.72rem;
+    color: var(--accent-blue);
+}
+/* === 16. NTP SERVER CLOCK === */
+.ntp-box {
+    background: #05080f;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent-blue);
+    border-radius: 6px;
+    padding: 15px;
+    text-align: center;
+}
+
+.ntp-clock {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--accent);
+    letter-spacing: 2px;
+}
+
+.ntp-date {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+}

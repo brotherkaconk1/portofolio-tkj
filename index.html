@@ -8,6 +8,11 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- Simulasi Layar Booting Linux -->
+<div id="boot-screen">
+    <div id="boot-logs"></div>
+</div>
+
     <canvas id="matrix-bg"></canvas>
 <div id="cursor-glow"></div>
     <nav>
@@ -192,6 +197,295 @@
                 </div>
             </div>
         </section>
+<!-- Simulasi Crimping Kabel UTP & Client Inspector -->
+<section id="crimping-lab">
+    <h2>> ./simulasi_crimping_utp</h2>
+    <div class="grid">
+        <!-- Game Mini Urutan Kabel T568B -->
+        <div class="card">
+            <h3>🔌 Uji Urutan Kabel Straight (T568B)</h3>
+            <p style="margin-bottom: 10px;">Klik warna kabel secara berurutan dari Pin 1 sampai Pin 8:</p>
+            
+            <div class="cable-slots" id="cable-slots">
+                <span>1</span><span>2</span><span>3</span><span>4</span>
+                <span>5</span><span>6</span><span>7</span><span>8</span>
+            </div>
+
+            <div class="wire-buttons">
+                <button class="wire-btn" style="border-color:#ff8c00; color:#ffd199;" onclick="pilihKabel('Putih Oranye', '#ffd199')">P. Oranye</button>
+                <button class="wire-btn" style="border-color:#ff6600; color:#ff6600;" onclick="pilihKabel('Oranye', '#ff6600')">Oranye</button>
+                <button class="wire-btn" style="border-color:#00ff88; color:#a7f3d0;" onclick="pilihKabel('Putih Hijau', '#a7f3d0')">P. Hijau</button>
+                <button class="wire-btn" style="border-color:#0088ff; color:#0088ff;" onclick="pilihKabel('Biru', '#0088ff')">Biru</button>
+                <button class="wire-btn" style="border-color:#38bdf8; color:#bae6fd;" onclick="pilihKabel('Putih Biru', '#bae6fd')">P. Biru</button>
+                <button class="wire-btn" style="border-color:#10b981; color:#10b981;" onclick="pilihKabel('Hijau', '#10b981')">Hijau</button>
+                <button class="wire-btn" style="border-color:#a16207; color:#fde68a;" onclick="pilihKabel('Putih Cokelat', '#fde68a')">P. Cokelat</button>
+                <button class="wire-btn" style="border-color:#78350f; color:#b45309;" onclick="pilihKabel('Cokelat', '#b45309')">Cokelat</button>
+            </div>
+
+            <div style="margin-top: 12px; display: flex; gap: 8px;">
+                <button class="btn" style="margin-top:0; padding: 6px 14px; font-size:0.85rem;" onclick="resetKabel()">🔄 Reset Pin</button>
+            </div>
+            <p id="crimping-status" style="margin-top: 10px; font-size: 0.85rem; color: var(--accent-blue);">Status: Menunggu susunan 8 pin...</p>
+        </div>
+
+        <!-- Client Device Inspector -->
+        <div class="card">
+            <h3>🔍 Client Hotspot Inspector</h3>
+            <p style="margin-bottom: 12px;">Deteksi otomatis informasi perangkat yang sedang membuka portofolio ini:</p>
+            <div class="subnet-result" id="client-info">
+                Mendeteksi perangkat klien...
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Cyber Password Generator & Checker -->
+<section id="security-lab">
+    <h2>> ./cyber_password_lab</h2>
+    <div class="card">
+        <h3>🔐 Penguji & Generator Password Keamanan Jaringan</h3>
+        <p style="margin-bottom: 12px;">Cek ketahanan password WiFi/Router kamu atau buat password acak otomatis:</p>
+        
+        <div class="pass-controls">
+            <input type="text" id="pass-input" placeholder="Ketik atau generate password..." oninput="cekPassword()">
+            <button class="btn" style="margin-top: 0; padding: 8px 16px;" onclick="buatPassword()">⚡ Generate</button>
+            <button class="btn" style="margin-top: 0; padding: 8px 16px;" onclick="salinPassword()">📋 Salin</button>
+        </div>
+
+        <div class="bar-bg" style="margin-top: 12px;">
+            <div id="pass-bar" class="bar-fill" style="width: 0%; transition: width 0.3s, background 0.3s;"></div>
+        </div>
+        <p id="pass-status" style="margin-top: 8px; font-size: 0.85rem; color: var(--text-muted);">Status Keamanan: Belum ada input</p>
+    </div>
+</section>
+<!-- Binary Converter & CLI Cheatsheet -->
+<section id="cheatsheet-lab">
+    <h2>> ./binary_&_cli_cheatsheet</h2>
+    <div class="grid">
+        <!-- Konverter Biner <-> Desimal -->
+        <div class="card">
+            <h3>🔢 Konverter Oktet IP (Desimal ↔ Biner)</h3>
+            <p style="margin-bottom: 10px;">Masukkan angka oktet IP (0 - 255) untuk melihat bentuk biner 8-bit:</p>
+            <input type="number" id="dec-input" min="0" max="255" placeholder="Contoh: 192" oninput="konversiBiner()" class="cyber-input">
+            <div class="subnet-result" id="bin-result" style="margin-top: 12px;">
+                Biner 8-Bit: <strong>00000000</strong><br>
+                Hexadesimal: <strong>0x00</strong>
+            </div>
+        </div>
+
+        <!-- Kamus Perintah CLI Linux & MikroTik -->
+        <div class="card">
+            <h3>📜 Cheatsheet Perintah Linux & MikroTik</h3>
+            <p style="margin-bottom: 10px;">Klik perintah di bawah untuk menyalin langsung ke clipboard:</p>
+            <div class="cmd-list">
+                <div class="cmd-item" onclick="copyText('ip address add address=192.168.1.1/24 interface=ether2')">
+                    <span>MikroTik Set IP</span>
+                    <code>ip address add...</code>
+                </div>
+                <div class="cmd-item" onclick="copyText('ip firewall nat add chain=srcnat out-interface=ether1 action=masquerade')">
+                    <span>MikroTik NAT</span>
+                    <code>ip firewall nat...</code>
+                </div>
+                <div class="cmd-item" onclick="copyText('nano /etc/network/interfaces')">
+                    <span>Debian IP Config</span>
+                    <code>nano /etc/network...</code>
+                </div>
+                <div class="cmd-item" onclick="copyText('systemctl restart networking')">
+                    <span>Restart Network</span>
+                    <code>systemctl restart...</code>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Mini Kuis Interaktif TKJ -->
+<section id="quiz-lab">
+    <h2>> ./tkj_speed_quiz</h2>
+    <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <h3>🧠 Tantangan Kuis Cepat TKJ</h3>
+            <span id="quiz-score" class="tag" style="margin-top:0;">Skor: 0</span>
+        </div>
+        <p id="quiz-question" style="color: var(--text-main); font-size: 1rem; margin-bottom: 15px;">
+            Memuat pertanyaan jaringan...
+        </p>
+        <div id="quiz-options" class="quiz-grid"></div>
+        <p id="quiz-feedback" style="margin-top: 12px; font-size: 0.88rem;"></p>
+    </div>
+</section>
+<!-- Port Scanner Simulator & Switch LED Panel -->
+<section id="network-scanner">
+    <h2>> ./nmap_scanner_&_switch_led</h2>
+    <div class="grid">
+        <!-- Simulasi Port Scanner (Nmap) -->
+        <div class="card">
+            <h3>🛡️ Simulasi Port Scanner (Nmap)</h3>
+            <p style="margin-bottom: 10px;">Masukkan IP target untuk memindai layanan port yang terbuka:</p>
+            <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+                <input type="text" id="scan-ip" value="192.168.1.1" placeholder="Contoh: 192.168.1.1" class="cyber-input">
+                <button class="btn" style="margin-top: 0; padding: 8px 16px;" onclick="mulaiScan()">Scan</button>
+            </div>
+            <div class="subnet-result" id="scan-output" style="min-height: 125px; white-space: pre-line; font-size: 0.82rem;">
+                Siap memindai target. Klik tombol Scan...
+            </div>
+        </div>
+
+        <!-- Panel Lampu LED Switch 8-Port -->
+        <div class="card">
+            <h3>🚥 Live Switch 8-Port LED Panel</h3>
+            <p style="margin-bottom: 12px;">Klik nomor port di bawah untuk mematikan/menyalakan koneksi (Enable/Disable Port):</p>
+            <div class="switch-chassis">
+                <div class="led-grid" id="led-grid"></div>
+                <p id="switch-log" style="margin-top: 12px; font-size: 0.82rem; color: var(--accent-blue);">
+                    Status Switch: 8 Port Active (1000Mbps Full-Duplex)
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Traceroute Simulator & QR Code Share -->
+<section id="traceroute-qr">
+    <h2>> ./traceroute_&_qr_badge</h2>
+    <div class="grid">
+        <!-- Simulasi Traceroute -->
+        <div class="card">
+            <h3>🗺️ Simulasi Traceroute Jalur Paket</h3>
+            <p style="margin-bottom: 10px;">Lacak rute lompatan (hop) paket data menuju server tujuan:</p>
+            <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+                <input type="text" id="trace-host" value="github.com" placeholder="Domain / IP tujuan..." class="cyber-input">
+                <button class="btn" style="margin-top: 0; padding: 8px 16px;" onclick="mulaiTraceroute()">Trace</button>
+            </div>
+            <div class="subnet-result" id="trace-output" style="min-height: 130px; white-space: pre-line; font-size: 0.82rem;">
+                Siap melacak rute jaringan. Klik tombol Trace...
+            </div>
+        </div>
+
+                <!-- Live Firewall & Intrusion Monitor (Pengganti QR Code) -->
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <h3>🛡️ Live Firewall Packet Log</h3>
+                <button class="btn" style="margin-top: 0; padding: 4px 10px; font-size: 0.78rem;" onclick="blokirSerangan()">🚫 Drop Threat</button>
+            </div>
+            <p style="margin-bottom: 10px;">Pemantauan lalu lintas paket masuk & deteksi anomali secara real-time:</p>
+            <div class="firewall-log" id="firewall-log"></div>
+        </div>
+<!-- Simulasi Speedtest & Base64 Tool -->
+<section id="speedtest-base64">
+    <h2>> ./bandwidth_test_&_base64</h2>
+    <div class="grid">
+        <!-- Simulasi Speedtest Jaringan -->
+        <div class="card">
+            <h3>🚀 Live Network Speedtest</h3>
+            <p style="margin-bottom: 12px;">Uji simulasi kecepatan download, upload, dan ping server lokal:</p>
+            <div class="speed-stats">
+                <div class="speed-item">
+                    <small>DOWNLOAD</small>
+                    <strong id="dl-speed">0.0</strong> <span>Mbps</span>
+                </div>
+                <div class="speed-item">
+                    <small>UPLOAD</small>
+                    <strong id="ul-speed">0.0</strong> <span>Mbps</span>
+                </div>
+                <div class="speed-item">
+                    <small>PING</small>
+                    <strong id="ping-ms">--</strong> <span>ms</span>
+                </div>
+            </div>
+            <button id="btn-speedtest" class="btn" style="width: 100%; margin-top: 14px;" onclick="mulaiSpeedtest()">⚡ Mulai Speedtest</button>
+        </div>
+
+        <!-- Base64 Encoder / Decoder -->
+        <div class="card">
+            <h3>🔑 Base64 Encoder / Decoder</h3>
+            <p style="margin-bottom: 10px;">Konversi teks biasa ke format Base64 atau sebaliknya:</p>
+            <input type="text" id="b64-input" placeholder="Ketik teks atau kode Base64..." class="cyber-input" style="margin-bottom: 10px;">
+            <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+                <button class="btn" style="margin-top: 0; flex: 1; padding: 7px;" onclick="prosesBase64('encode')">Encode</button>
+                <button class="btn" style="margin-top: 0; flex: 1; padding: 7px;" onclick="prosesBase64('decode')">Decode</button>
+            </div>
+            <div class="subnet-result" id="b64-output" style="word-break: break-all; font-size: 0.85rem;">
+                Hasil konversi akan muncul di sini...
+            </div>
+        </div>
+    </div>
+</section>
+<!-- MAC Address Generator & Server Clock -->
+<section id="mac-server-clock">
+    <h2>> ./mac_generator_&_sysclock</h2>
+    <div class="grid">
+        <!-- MAC Address Generator -->
+        <div class="card">
+            <h3>🏷️ MAC Address Generator</h3>
+            <p style="margin-bottom: 10px;">Buat alamat MAC 48-bit berdasarkan OUI Vendor jaringan:</p>
+            <select id="mac-vendor" style="margin-bottom: 10px;">
+                <option value="random">Acak (Random OUI)</option>
+                <option value="4C:5E:0C">MikroTik (4C:5E:0C)</option>
+                <option value="00:1B:44">Cisco Systems (00:1B:44)</option>
+                <option value="00:15:5D">Microsoft Hyper-V (00:15:5D)</option>
+            </select>
+            <div class="subnet-result" id="mac-output" style="text-align: center; font-size: 1.05rem; letter-spacing: 1px;">
+                4C:5E:0C:8A:1F:2B
+            </div>
+            <div style="display: flex; gap: 8px; margin-top: 12px;">
+                <button class="btn" style="margin-top: 0; flex: 1; padding: 7px;" onclick="buatMac()">🎲 Generate</button>
+                <button class="btn" style="margin-top: 0; flex: 1; padding: 7px;" onclick="salinMac()">📋 Salin MAC</button>
+            </div>
+        </div>
+
+        <!-- Server System Clock -->
+        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+                <h3>🕒 Server System Clock (WIB)</h3>
+                <p style="margin-bottom: 12px;">Sinkronisasi waktu NTP Server lokal (pool.ntp.org):</p>
+            </div>
+            <div class="ntp-box">
+                <div id="ntp-time" class="ntp-clock">00:00:00</div>
+                <div id="ntp-date" class="ntp-date">Memuat tanggal sistem...</div>
+            </div>
+            <p style="margin-top: 10px; font-size: 0.8rem; color: var(--accent);">
+                ● NTP Sync: Stratum 2 (Asia/Jakarta)
+            </p>
+        </div>
+    </div>
+</section>
+<!-- Optical Power Calculator & DNS Lookup -->
+<section id="fo-dns-lab">
+    <h2>> ./fiber_optic_&_dns_lookup</h2>
+    <div class="grid">
+        <!-- Kalkulator Redaman Fiber Optik -->
+        <div class="card">
+            <h3>🔦 Kalkulator Redaman Fiber Optik</h3>
+            <p style="margin-bottom: 10px;">Hitung estimasi sinyal terima (RX Power) jalur FTTH:</p>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+                <input type="number" id="tx-power" value="2" placeholder="TX Power OLT (dBm), misal: 2" class="cyber-input" oninput="hitungFO()">
+                <input type="number" id="fo-jarak" value="3" placeholder="Jarak Kabel (km), misal: 3" class="cyber-input" oninput="hitungFO()">
+                <select id="fo-splitter" onchange="hitungFO()" style="margin-bottom: 4px;">
+                    <option value="3.5">Splitter 1:2 (-3.5 dB)</option>
+                    <option value="7.2">Splitter 1:4 (-7.2 dB)</option>
+                    <option value="10.5" selected>Splitter 1:8 (-10.5 dB)</option>
+                    <option value="13.8">Splitter 1:16 (-13.8 dB)</option>
+                </select>
+            </div>
+            <div class="subnet-result" id="fo-result" style="margin-top: 8px; font-size: 0.85rem;">
+                Total Redaman: <strong>-12.55 dB</strong><br>
+                Estimasi RX ONT: <strong style="color:var(--accent);">-10.55 dBm (Sinyal Bagus)</strong>
+            </div>
+        </div>
+
+        <!-- Simulasi DNS Lookup (nslookup) -->
+        <div class="card">
+            <h3>🌐 Simulasi DNS Lookup (nslookup)</h3>
+            <p style="margin-bottom: 10px;">Cek catatan DNS A, AAAA, dan Name Server sebuah domain:</p>
+            <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+                <input type="text" id="dns-domain" value="smk-tkj.sch.id" placeholder="Masukkan domain..." class="cyber-input">
+                <button class="btn" style="margin-top: 0; padding: 8px 14px;" onclick="cekDns()">Lookup</button>
+            </div>
+            <div class="subnet-result" id="dns-output" style="min-height: 120px; white-space: pre-line; font-size: 0.82rem;">
+                Server:  192.168.1.1 (Bind9 Local DNS)
+                Ketik domain lalu klik Lookup...
+            </div>
+        </div>
+    </div>
+</section>
 
         <!-- Kontak -->
         <div class="contact-box">
@@ -220,5 +514,6 @@
     <!-- Menghubungkan ke file JavaScript -->
     <script src="script.js"></script>
     <div id="toast-notif" class="toast">Paket disalin ke clipboard!</div>
+<button id="scroll-top-btn" onclick="scrollToTop()" title="Kembali ke Atas">^ TOP</button>
 </body>
 </html>
